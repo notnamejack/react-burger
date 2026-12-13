@@ -1,4 +1,66 @@
-# Стартер на TypeScript для проекта Stellar Burger
+# Stellar Burger
+
+Учебный проект конструктора бургеров (Яндекс Практикум).
+
+Проект изначально писался на TypeScript. Миграции с JavaScript не было: исходники в `src` — `.ts` / `.tsx`, включён `strict` mode, без `any`, `@ts-ignore` и инлайнового отключения линтера ради типизации.
+
+## О проекте
+
+Конструктор бургера с каталогом ингредиентов, drag-and-drop в конструктор, оформлением заказа, авторизацией и страницами ленты заказов / профиля.
+
+## Стек
+
+- React 19
+- TypeScript
+- Vite
+- Redux Toolkit
+- React Router
+- react-dnd
+- UI-kit `@krgaa/react-developer-burger-ui-components`
+
+## Запуск
+
+```bash
+npm i
+npm run dev
+```
+
+Прод-сборка и превью:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Скрипты
+
+- `npm run lint` — stylelint + eslint + prettier
+- `npm run eslint` / `npm run stylelint` / `npm run prettier` — проверки по отдельности (с автофиксом)
+- `npm run test` — unit-тесты (Vitest)
+- `npm run e2e` — e2e (Playwright)
+- `npm run commit` — коммит через Commitizen
+
+## Маршруты
+
+- `/` — конструктор
+- `/ingredients/:id` — деталь ингредиента (страница или модалка поверх конструктора)
+- `/feed` — лента заказов
+- `/login`, `/register`, `/forgot-password`, `/reset-password` — только для неавторизованных
+- `/profile` — профиль (защищённый)
+- `/profile/orders` — заказы пользователя (защищённый)
+
+## Алиасы импорта
+
+```
+'@/*': ['src/*']
+'@components/*': ['src/components/*']
+'@contexts/*': ['src/contexts/*']
+'@hocs/*': ['src/hocs/*']
+'@hooks/*': ['src/hooks/*']
+'@pages/*': ['src/pages/*']
+'@services/*': ['src/services/*']
+'@utils/*': ['src/utils/*']
+```
 
 ## Процедура создания коммита с проверками
 
@@ -24,15 +86,3 @@
 Можно добавить автозапуск этих команд при сохранении файла в вашей IDE.
 
 Для создания коммита рекомендуется запускать команду `npm run commit`. Она позволяет обеспечить соответствие описаний коммитов [общепринятым соглашениям](https://www.conventionalcommits.org/en/v1.0.0/).
-
-В проекте настроены алиасы, которые можно использовать при импорте модулей:
-
-```
-	alias: {
-		'@': path.resolve(__dirname, './src'),
-		'@components': path.resolve(__dirname, './src/components'),
-		'@services': path.resolve(__dirname, './src/utils'),
-		'@pages': path.resolve(__dirname, './src/pages'),
-		'@utils': path.resolve(__dirname, './src/utils'),
-	},
-```
